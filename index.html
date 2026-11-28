@@ -4,588 +4,559 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08090c">
+<meta name="theme-color" content="#080a0f">
 <title>NOIR | Luxury Perfume</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
 :root{
+ --bg:#080a0f;
+ --panel:#11151e;
  --gold:#d9b56d;
- --blue:#66baff;
- --bg:#08090c;
- --panel:#11141b;
- --muted:#9297a2;
+ --blue:#65a9ff;
+ --white:#f5f5f5;
+ --muted:#9298a5;
+ --line:#ffffff17;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
  background:var(--bg);
- color:#fff;
+ color:var(--white);
  font-family:'Vazirmatn',sans-serif;
  overflow-x:hidden;
 }
+button,input{font-family:inherit}
+button{cursor:pointer}
 a{text-decoration:none;color:inherit}
-button{font-family:inherit;cursor:pointer}
-::selection{background:var(--gold);color:#000}
-
-body:before{
- content:"";
- position:fixed;
- width:450px;height:450px;
- top:10%;right:-250px;
- background:#d9b56d0b;
- filter:blur(100px);
- pointer-events:none;
- z-index:-1;
-}
-body:after{
- content:"";
- position:fixed;
- width:400px;height:400px;
- bottom:0;left:-250px;
- background:#3188ff10;
- filter:blur(100px);
- pointer-events:none;
- z-index:-1;
-}
-
-/* HEADER */
+.container{width:min(1160px,90%);margin:auto}
 header{
- position:sticky;top:0;z-index:100;
- height:78px;padding:0 7%;
- display:flex;align-items:center;
+ position:fixed;top:0;left:0;width:100%;z-index:100;
+ background:#080a0fc9;
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--line);
+}
+.navbar{
+ height:76px;display:flex;align-items:center;
  justify-content:space-between;
- background:#08090ce8;
- backdrop-filter:blur(20px);
- border-bottom:1px solid #ffffff12;
 }
 .logo{
- font-family:Georgia,serif;
- font-size:32px;
- letter-spacing:5px;
+ font-size:28px;font-weight:800;letter-spacing:5px;
  color:var(--gold);
- text-shadow:0 0 25px #d9b56d44;
 }
-nav{display:flex;gap:32px;font-size:13px;color:#aaa}
-nav a{transition:.3s}
+.logo span{color:white}
+nav{display:flex;gap:30px;align-items:center}
+nav a{font-size:13px;color:#c8cbd2;transition:.3s}
 nav a:hover{color:var(--gold)}
-.header-actions{display:flex;gap:12px;align-items:center}
-.cart{
- background:#d9b56d12;
- color:var(--gold);
- border:1px solid #d9b56d55;
- border-radius:5px;
- padding:10px 15px;
+.nav-actions{display:flex;gap:12px;align-items:center}
+.cart-open{
+ background:transparent;border:1px solid #d9b56d88;
+ color:var(--gold);padding:10px 17px;border-radius:5px;
 }
-.menu{
- display:none;background:none;border:0;
- color:white;font-size:25px;
+.cart-open span{
+ background:var(--gold);color:#111;
+ border-radius:50%;padding:1px 6px;margin-right:5px;
 }
-
-/* HERO */
+.menu-btn{display:none;background:none;color:white;border:0;font-size:25px}
 .hero{
- min-height:690px;
- display:flex;align-items:center;
- padding:70px 9%;
- position:relative;
- overflow:hidden;
+ min-height:760px;padding:145px 0 90px;
+ display:flex;align-items:center;position:relative;overflow:hidden;
  background:
- linear-gradient(90deg,#08090c 0%,#08090ce8 38%,#08090c45 100%),
- url('https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1800') center/cover;
+ linear-gradient(90deg,#080a0f 5%,#080a0fcf 48%,#080a0f55),
+ url('https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1600') center/cover;
 }
-.hero:after{
- content:"NOIR";
- position:absolute;
- left:4%;bottom:-65px;
- font-family:Georgia,serif;
- font-size:clamp(120px,24vw,290px);
- font-weight:bold;
- color:#ffffff06;
- pointer-events:none;
+.hero:before{
+ content:"";position:absolute;width:450px;height:450px;
+ border-radius:50%;background:#d9b56d12;filter:blur(100px);
+ right:-130px;top:100px;
 }
-.hero-content{
- max-width:610px;
- position:relative;z-index:2;
- animation:appear 1s ease;
+.hero-content{position:relative;max-width:650px}
+.eyebrow{color:var(--gold);font-size:13px;letter-spacing:3px}
+.hero h1{font-size:clamp(48px,8vw,92px);line-height:1.25;margin:22px 0}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#c2c5ce;line-height:2.3;max-width:500px;font-size:15px}
+.primary-btn{
+ display:inline-block;margin-top:32px;padding:14px 30px;
+ background:var(--gold);color:#101116;border:0;
+ border-radius:4px;font-weight:700;transition:.3s;
 }
-.tag{
- color:var(--gold);
- letter-spacing:4px;
- font-size:11px;
- margin-bottom:24px;
+.primary-btn:hover{transform:translateY(-4px);box-shadow:0 10px 35px #d9b56d40}
+.section{padding:100px 0}
+.section-heading{text-align:center;margin-bottom:48px}
+.section-heading small{color:var(--gold);letter-spacing:3px}
+.section-heading h2{font-size:34px;margin:12px 0}
+.section-heading p{color:var(--muted);font-size:13px}
+.toolbar{
+ display:flex;justify-content:space-between;gap:15px;
+ margin-bottom:30px;flex-wrap:wrap;
 }
-.hero h1{
- font-size:clamp(43px,7vw,78px);
- line-height:1.5;
- font-weight:700;
+.search-box{
+ background:var(--panel);border:1px solid var(--line);
+ color:white;padding:13px 16px;border-radius:5px;
+ width:min(330px,100%);outline:none;
 }
-.hero h1 span{
- color:var(--gold);
- text-shadow:0 0 35px #d9b56d44;
+.search-box:focus{border-color:var(--gold)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{
+ padding:10px 18px;background:transparent;
+ border:1px solid var(--line);color:#aaa;border-radius:4px;
 }
-.hero p{
- color:#b5b6bc;
- font-size:14px;
- line-height:2.6;
- margin:20px 0 30px;
- max-width:490px;
-}
-.actions{display:flex;gap:14px;flex-wrap:wrap}
-.btn{
- display:inline-block;
- padding:14px 27px;
- font-size:13px;
- transition:.3s;
-}
-.btn-gold{
- color:#090909;
- background:var(--gold);
- border:1px solid var(--gold);
-}
-.btn-gold:hover{
- background:transparent;color:var(--gold);
- box-shadow:0 0 25px #d9b56d22;
-}
-.btn-outline{
- border:1px solid #ffffff55;
- color:white;
-}
-.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
-.hero-note{
- margin-top:65px;
- display:flex;gap:35px;
- color:#aaa;font-size:11px;
-}
-.hero-note span{color:var(--gold)}
-
-/* SECTION */
-.section{padding:100px 8%}
-.section-head{text-align:center;margin-bottom:55px}
-.section-head small{
- color:var(--gold);letter-spacing:4px;
- font-size:10px;
-}
-.section-head h2{
- font-size:34px;margin:13px 0;
-}
-.section-head p{color:var(--muted);font-size:13px}
-
-/* COLLECTION */
+.filter.active,.filter:hover{background:var(--gold);color:#111;border-color:var(--gold)}
 .products{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:24px;
+ display:grid;grid-template-columns:repeat(3,1fr);gap:25px;
 }
 .product{
- background:linear-gradient(145deg,#171a21,#0e1015);
- border:1px solid #ffffff12;
- border-radius:8px;
- overflow:hidden;
- transition:.4s;
- position:relative;
+ background:var(--panel);border:1px solid var(--line);
+ overflow:hidden;border-radius:8px;transition:.35s;
 }
-.product:hover{
- transform:translateY(-10px);
- border-color:#d9b56d88;
- box-shadow:0 20px 55px #0008,0 0 25px #d9b56d0b;
-}
-.product-image{
- height:320px;overflow:hidden;
- position:relative;
- background:#17191e;
-}
+.product:hover{transform:translateY(-8px);border-color:#d9b56d66}
+.product-image{height:320px;overflow:hidden;position:relative}
 .product-image img{
- width:100%;height:100%;
- object-fit:cover;
- transition:.7s;
+ width:100%;height:100%;object-fit:cover;transition:.6s;
 }
-.product:hover img{transform:scale(1.08)}
-.product-label{
+.product:hover img{transform:scale(1.07)}
+.product-tag{
  position:absolute;top:15px;right:15px;
- padding:6px 12px;
- background:#08090cd9;
- border:1px solid #d9b56d55;
- color:var(--gold);
- font-size:10px;
+ background:#080a0fcc;color:var(--gold);
+ padding:6px 12px;font-size:11px;border:1px solid #d9b56d55;
 }
-.product-info{padding:23px}
-.product-info small{color:var(--gold);font-size:10px}
-.product-info h3{font-size:19px;margin:10px 0}
-.product-info p{
- color:#9297a2;font-size:12px;line-height:2;
+.product-info{padding:22px}
+.product-info small{color:var(--blue)}
+.product-info h3{font-size:20px;margin:8px 0}
+.product-info p{font-size:12px;color:var(--muted);line-height:2}
+.product-bottom{
+ display:flex;align-items:center;justify-content:space-between;
+ margin-top:20px;gap:10px;
 }
-.price-row{
- display:flex;align-items:center;
- justify-content:space-between;
- margin-top:22px;
-}
-.price{color:var(--gold);font-weight:700;font-size:13px}
+.price{color:var(--gold);font-weight:700;font-size:14px}
 .add{
- background:transparent;
- border:1px solid #d9b56d77;
- color:var(--gold);
- padding:9px 14px;
- transition:.3s;
+ background:transparent;color:var(--gold);
+ border:1px solid var(--gold);padding:10px 14px;
+ border-radius:4px;transition:.3s;
 }
-.add:hover{background:var(--gold);color:#000}
-
-/* BANNER */
-.banner{
- margin:0 8%;
- min-height:360px;
- border:1px solid #d9b56d33;
- border-radius:9px;
- display:flex;align-items:center;
- padding:65px 8%;
- position:relative;
- overflow:hidden;
- background:
- linear-gradient(90deg,#08090cf5,#08090ca8),
- url('https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=1500') center/cover;
+.add:hover{background:var(--gold);color:#111}
+.no-results{
+ grid-column:1/-1;text-align:center;color:var(--muted);padding:50px;
 }
-.banner-content{max-width:540px;position:relative;z-index:2}
-.banner h2{font-size:36px;color:var(--gold);margin:15px 0}
-.banner p{font-size:13px;color:#bbb;line-height:2.5;margin-bottom:24px}
-
-/* FEATURES */
+.story{
+ display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+ background:linear-gradient(120deg,#11151e,#0b0e15);
+ padding:55px;border:1px solid var(--line);border-radius:10px;
+}
+.story img{width:100%;height:400px;object-fit:cover;border-radius:7px}
+.story h2{font-size:35px;margin:15px 0}
+.story p{color:var(--muted);line-height:2.5;font-size:14px}
 .features{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:20px;margin-top:55px;
+ display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:65px;
 }
 .feature{
- text-align:center;padding:34px 20px;
- background:var(--panel);
- border:1px solid #ffffff10;
- border-radius:7px;
- transition:.3s;
+ text-align:center;padding:30px 15px;
+ background:var(--panel);border:1px solid var(--line);border-radius:7px;
 }
-.feature:hover{border-color:#66baff66;transform:translateY(-5px)}
-.symbol{
- font-size:31px;color:var(--gold);
- text-shadow:0 0 20px #d9b56d44;
-}
-.feature h3{font-size:16px;margin:15px 0 8px}
-.feature p{font-size:12px;color:var(--muted);line-height:2}
-
-/* NEWSLETTER */
+.feature b{font-size:30px;color:var(--gold)}
+.feature h3{margin:12px 0;font-size:16px}
+.feature p{font-size:12px;color:var(--muted)}
 .newsletter{
- margin:0 8% 100px;
- padding:55px 25px;
- text-align:center;
- background:linear-gradient(135deg,#141923,#101116);
- border:1px solid #66baff30;
- border-radius:9px;
+ text-align:center;background:#11151e;padding:65px 20px;
+ border-top:1px solid var(--line);
 }
-.newsletter h2{font-size:26px;margin-bottom:12px}
-.newsletter p{font-size:12px;color:#999;margin-bottom:25px}
+.newsletter h2{font-size:30px}
+.newsletter p{color:var(--muted);margin:12px 0 25px}
+.newsletter form{display:flex;justify-content:center;gap:8px}
 .newsletter input{
- width:min(300px,65%);
- padding:14px;
- background:#08090c;
- color:white;
- border:1px solid #ffffff25;
- outline:none;
- font-family:inherit;
+ width:min(330px,65%);padding:13px;background:#080a0f;
+ border:1px solid var(--line);color:white;border-radius:4px;outline:none;
 }
 .newsletter button{
- padding:14px 20px;
- border:0;background:var(--gold);
- color:#111;font-family:inherit;
+ background:var(--gold);border:0;padding:13px 22px;border-radius:4px;
 }
-
-/* FOOTER */
 footer{
- padding:55px 8% 25px;
- background:#050609;
- border-top:1px solid #ffffff12;
- text-align:center;
+ padding:35px 0;text-align:center;color:#777;
+ border-top:1px solid var(--line);font-size:12px;
 }
-footer .logo{margin-bottom:15px}
-footer p{font-size:12px;color:#777;line-height:2.5}
-.footer-links{
- display:flex;justify-content:center;
- gap:25px;margin:25px 0;
- color:#aaa;font-size:12px;
-}
-.footer-links a:hover{color:var(--gold)}
-
-/* TOAST */
+footer strong{color:var(--gold);letter-spacing:3px}
 .toast{
- position:fixed;bottom:25px;right:50%;
- transform:translate(50%,100px);
- background:var(--gold);color:#111;
- padding:13px 23px;border-radius:5px;
- z-index:200;transition:.4s;font-size:13px;
+ position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
+ background:var(--gold);color:#111;padding:13px 22px;
+ border-radius:5px;opacity:0;pointer-events:none;
+ transition:.3s;z-index:500;font-size:13px;
 }
-.toast.show{transform:translate(50%,0)}
-
-/* REVEAL */
-.reveal{
- opacity:0;transform:translateY(35px);
- transition:opacity .8s,transform .8s;
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.cart-modal{
+ position:fixed;inset:0;z-index:300;background:#000c;
+ backdrop-filter:blur(8px);display:none;
+ align-items:center;justify-content:center;padding:15px;
 }
+.cart-modal.active{display:flex}
+.cart-box{
+ width:100%;max-width:520px;max-height:85vh;overflow:auto;
+ background:#11151e;border:1px solid #d9b56d66;
+ border-radius:12px;padding:25px;
+}
+.cart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.cart-head h2{color:var(--gold);font-size:21px}
+.close-cart{background:none;border:0;color:white;font-size:27px}
+.cart-item{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;padding:16px 0;border-bottom:1px solid var(--line);
+}
+.cart-item h3{font-size:14px}
+.cart-item small{color:var(--gold)}
+.quantity{display:flex;align-items:center;gap:10px}
+.quantity button{
+ width:29px;height:29px;border:1px solid #d9b56d66;
+ background:transparent;color:var(--gold);border-radius:3px;
+}
+.remove-item{background:none;border:0;color:#ff8585;font-size:11px;margin-top:8px}
+.cart-total{
+ display:flex;justify-content:space-between;margin-top:23px;
+ padding-top:18px;border-top:1px solid var(--line);
+ color:var(--gold);font-weight:700;
+}
+.empty-cart{text-align:center;color:var(--muted);padding:40px 0}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}
 .reveal.visible{opacity:1;transform:translateY(0)}
-
-@keyframes appear{
- from{opacity:0;transform:translateY(30px)}
- to{opacity:1;transform:translateY(0)}
-}
-
-@media(max-width:850px){
- header{padding:0 5%}
+@media(max-width:800px){
  nav{
- display:none;position:absolute;top:78px;
- right:0;width:100%;padding:25px;
- background:#101116;
- flex-direction:column;gap:23px;
- border-bottom:1px solid #ffffff15;
+  display:none;position:absolute;top:76px;right:0;width:100%;
+  background:#10131b;padding:25px;flex-direction:column;
+  border-bottom:1px solid var(--line);
  }
  nav.active{display:flex}
- .menu{display:block}
- .hero{min-height:620px;padding:60px 7%;background-position:60% center}
+ .menu-btn{display:block}
  .products{grid-template-columns:repeat(2,1fr)}
- .product-image{height:260px}
+ .story{grid-template-columns:1fr;padding:25px;gap:25px}
+ .story img{height:300px}
 }
-@media(max-width:540px){
- header{height:70px}
- .logo{font-size:26px}
- .cart{font-size:11px;padding:9px}
- .hero{min-height:580px}
- .hero h1{font-size:46px}
- .hero-note{gap:15px;margin-top:45px}
- .section{padding:75px 6%}
+@media(max-width:550px){
+ .navbar{height:68px}
+ nav{top:68px}
+ .logo{font-size:23px}
+ .hero{min-height:680px}
  .products{grid-template-columns:1fr}
- .product-image{height:320px}
- .section-head h2{font-size:27px}
+ .product-image{height:350px}
  .features{grid-template-columns:1fr}
- .banner{margin:0 5%;padding:55px 7%}
- .banner h2{font-size:29px}
- .newsletter{margin:0 5% 70px}
- .footer-links{flex-wrap:wrap}
+ .section{padding:75px 0}
+ .section-heading h2{font-size:27px}
+ .toolbar{flex-direction:column}
+ .search-box{width:100%}
+ .newsletter form{flex-direction:column;align-items:center}
+ .newsletter input,.newsletter button{width:100%}
 }
 </style>
 </head>
-
 <body>
 
 <header>
- <a class="logo" href="#">NOIR.</a>
-
- <nav id="nav">
-  <a href="#">خانه</a>
-  <a href="#products">کالکشن عطرها</a>
-  <a href="#story">داستان NOIR</a>
-  <a href="#features">مزایای ما</a>
- </nav>
-
- <div class="header-actions">
-  <button class="cart" onclick="showCart()">
-   سبد خرید (<span id="count">0</span>)
-  </button>
-  <button class="menu" onclick="toggleMenu()">☰</button>
+ <div class="container navbar">
+  <a class="logo" href="#">NOIR<span>.</span></a>
+  <nav id="nav">
+   <a href="#home">خانه</a>
+   <a href="#products">عطرها</a>
+   <a href="#story">داستان ما</a>
+   <a href="#features">ویژگی‌ها</a>
+  </nav>
+  <div class="nav-actions">
+   <button class="cart-open" onclick="showCart()">سبد خرید <span id="count">۰</span></button>
+   <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
  </div>
 </header>
 
 <main>
-
-<section class="hero">
- <div class="hero-content">
-  <div class="tag">✦ THE FUTURE OF LUXURY</div>
-  <h1>فراتر از یک<br><span>رایحه معمولی</span></h1>
-  <p>
-   دنیایی از رایحه‌های خاص، برای کسانی که
-   متفاوت بودن را انتخاب می‌کنند.
-   شخصیت خودت را با NOIR امضا کن.
-  </p>
-
-  <div class="actions">
-   <a href="#products" class="btn btn-gold">کشف کالکشن ←</a>
-   <a href="#story" class="btn btn-outline">داستان ما</a>
-  </div>
-
-  <div class="hero-note">
-   <div><span>✦</span> انتخاب خاص</div>
-   <div><span>✦</span> تجربه متفاوت</div>
-   <div><span>✦</span> طراحی لوکس</div>
+<section class="hero" id="home">
+ <div class="container">
+  <div class="hero-content">
+   <div class="eyebrow">THE ART OF LUXURY</div>
+   <h1>رایحه‌ای فراتر از <span>زمان</span></h1>
+   <p>دنیایی از عطرهای خاص و ماندگار؛ جایی که هر رایحه داستانی متفاوت را روایت می‌کند. انتخابی برای کسانی که معمولی بودن را نمی‌پذیرند.</p>
+   <a href="#products" class="primary-btn">کشف مجموعه عطرها ↙</a>
   </div>
  </div>
 </section>
 
 <section class="section" id="products">
- <div class="section-head reveal">
-  <small>CURATED COLLECTION</small>
-  <h2>کالکشن اختصاصی NOIR</h2>
-  <p>رایحه‌هایی برای لحظه‌های فراموش‌نشدنی</p>
- </div>
+ <div class="container">
+  <div class="section-heading reveal">
+   <small>OUR COLLECTION</small>
+   <h2>مجموعه اختصاصی NOIR</h2>
+   <p>رایحه‌هایی برای لحظه‌های فراموش‌نشدنی</p>
+  </div>
 
- <div class="products">
+  <div class="toolbar">
+   <input class="search-box" id="search" placeholder="جست‌وجوی عطر..." oninput="filterProducts()">
+   <div class="filters">
+    <button class="filter active" onclick="setFilter('all',this)">همه</button>
+    <button class="filter" onclick="setFilter('men',this)">مردانه</button>
+    <button class="filter" onclick="setFilter('women',this)">زنانه</button>
+    <button class="filter" onclick="setFilter('unisex',this)">یونیسکس</button>
+   </div>
+  </div>
 
-  <article class="product reveal">
-   <div class="product-image">
-    <img loading="lazy" src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=700" alt="عطر بلک نایت">
-    <span class="product-label">BEST SELLER</span>
-   </div>
-   <div class="product-info">
-    <small>MEN COLLECTION</small>
-    <h3>بلک نایت</h3>
-    <p>رایحه‌ای عمیق، قدرتمند و ماندگار</p>
-    <div class="price-row">
-     <span class="price">۲,۸۵۰,۰۰۰ تومان</span>
-     <button class="add" onclick="addCart('بلک نایت')">افزودن +</button>
-    </div>
-   </div>
-  </article>
-
-  <article class="product reveal">
-   <div class="product-image">
-    <img loading="lazy" src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=700" alt="عطر گلدن رز">
-    <span class="product-label">NEW ARRIVAL</span>
-   </div>
-   <div class="product-info">
-    <small>UNISEX COLLECTION</small>
-    <h3>گلدن رز</h3>
-    <p>ترکیبی از لطافت، ظرافت و جذابیت</p>
-    <div class="price-row">
-     <span class="price">۳,۲۰۰,۰۰۰ تومان</span>
-     <button class="add" onclick="addCart('گلدن رز')">افزودن +</button>
-    </div>
-   </div>
-  </article>
-
-  <article class="product reveal">
-   <div class="product-image">
-    <img loading="lazy" src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=700" alt="عطر رویال عود">
-    <span class="product-label">PREMIUM</span>
-   </div>
-   <div class="product-info">
-    <small>PREMIUM COLLECTION</small>
-    <h3>رویال عود</h3>
-    <p>شکوه رایحه‌های شرقی و اصیل</p>
-    <div class="price-row">
-     <span class="price">۴,۵۰۰,۰۰۰ تومان</span>
-     <button class="add" onclick="addCart('رویال عود')">افزودن +</button>
-    </div>
-   </div>
-  </article>
-
+  <div class="products" id="productGrid"></div>
  </div>
 </section>
 
-<section class="banner reveal" id="story">
- <div class="banner-content">
-  <div class="tag">A SIGNATURE OF YOU</div>
-  <h2>هر رایحه، یک هویت</h2>
-  <p>
-   ما در NOIR باور داریم عطر فقط یک محصول نیست.
-   رایحه، بخشی از خاطرات و شخصیت توست.
-   دنیای خودت را با انتخابی متفاوت بساز.
-  </p>
-  <a href="#products" class="btn btn-gold">مشاهده مجموعه</a>
- </div>
-</section>
-
-<section class="section" id="features">
- <div class="section-head reveal">
-  <small>THE NOIR EXPERIENCE</small>
-  <h2>چرا NOIR؟</h2>
-  <p>جزئیاتی که یک تجربه را متفاوت می‌کنند</p>
- </div>
-
- <div class="features">
-  <div class="feature reveal">
-   <div class="symbol">✧</div>
-   <h3>انتخاب متفاوت</h3>
-   <p>مجموعه‌ای از رایحه‌های خاص برای سلیقه‌های متفاوت</p>
+<section class="section" id="story">
+ <div class="container">
+  <div class="story reveal">
+   <div>
+    <small class="eyebrow">OUR PHILOSOPHY</small>
+    <h2>زیبایی در جزئیات پنهان است.</h2>
+    <p>در NOIR باور داریم عطر فقط یک رایحه نیست؛ امضای شخصیتی است که از شما در ذهن دیگران باقی می‌ماند. ما به دنبال ترکیب ظرافت، کیفیت و تجربه‌ای متفاوت هستیم.</p>
+    <a href="#products" class="primary-btn">مشاهده محصولات</a>
+   </div>
+   <img src="https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=900" alt="Luxury perfume">
   </div>
-  <div class="feature reveal">
-   <div class="symbol">♛</div>
-   <h3>تجربه لوکس</h3>
-   <p>توجه به جزئیات و طراحی در هر بخش</p>
-  </div>
-  <div class="feature reveal">
-   <div class="symbol">◇</div>
-   <h3>هویت ماندگار</h3>
-   <p>انتخاب رایحه‌ای که بخشی از شخصیت تو باشد</p>
+
+  <div class="features" id="features">
+   <div class="feature reveal">
+    <b>✧</b><h3>انتخاب خاص</h3>
+    <p>مجموعه‌ای از رایحه‌های منتخب</p>
+   </div>
+   <div class="feature reveal">
+    <b>◇</b><h3>کیفیت ممتاز</h3>
+    <p>توجه به کیفیت و جزئیات</p>
+   </div>
+   <div class="feature reveal">
+    <b>∞</b><h3>تجربه ماندگار</h3>
+    <p>رایحه‌هایی برای خاطره‌سازی</p>
+   </div>
   </div>
  </div>
 </section>
 
-<section class="newsletter reveal">
- <div class="tag">STAY CONNECTED</div>
- <h2>به دنیای NOIR بپیوند</h2>
- <p>برای اطلاع از مجموعه‌های جدید ایمیل خود را وارد کن.</p>
- <form onsubmit="subscribe(event)">
-  <input type="email" placeholder="ایمیل شما..." required>
-  <button type="submit">عضویت</button>
- </form>
+<section class="newsletter">
+ <div class="container">
+  <h2>به دنیای NOIR بپیوندید</h2>
+  <p>از تازه‌ترین مجموعه‌ها و پیشنهادهای ما باخبر شوید.</p>
+  <form onsubmit="subscribe(event)">
+   <input type="email" required placeholder="آدرس ایمیل شما">
+   <button type="submit">عضویت</button>
+  </form>
+ </div>
 </section>
-
 </main>
 
 <footer>
- <div class="logo">NOIR.</div>
- <p>هنر انتخاب رایحه‌های خاص</p>
- <div class="footer-links">
-  <a href="#">خانه</a>
-  <a href="#products">محصولات</a>
-  <a href="#story">درباره ما</a>
-  <a href="#features">ویژگی‌ها</a>
+ <div class="container">
+  <strong>NOIR</strong>
+  <p style="margin-top:12px">© 2026 NOIR Luxury Perfume — All Rights Reserved</p>
+  <p style="margin-top:8px">طراحی شده با ظرافت و خلاقیت</p>
  </div>
- <p>© 2026 NOIR. All rights reserved.</p>
 </footer>
 
 <div class="toast" id="toast"></div>
 
-<script>
-let cart=[];
+<div class="cart-modal" id="cartModal" onclick="if(event.target===this)closeCart()">
+ <div class="cart-box">
+  <div class="cart-head">
+   <h2>سبد خرید NOIR</h2>
+   <button class="close-cart" onclick="closeCart()">×</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="cart-total">
+   <span>مبلغ نهایی</span>
+   <span id="cartTotal">۰ تومان</span>
+  </div>
+ </div>
+</div>
 
-function toggleMenu(){
- document.getElementById('nav').classList.toggle('active');
+<script>
+const products=[
+ {
+  id:1,name:"بلک نایت",category:"men",type:"مردانه",
+  price:2850000,tag:"پرفروش",
+  description:"رایحه‌ای عمیق، قدرتمند و ماندگار.",
+  image:"https://images.unsplash.com/photo-1594035910387-fea47794261f?w=800"
+ },
+ {
+  id:2,name:"گلدن رز",category:"women",type:"زنانه",
+  price:3200000,tag:"ویژه",
+  description:"ترکیبی ظریف از لطافت و جذابیت.",
+  image:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=800"
+ },
+ {
+  id:3,name:"رویال عود",category:"unisex",type:"یونیسکس",
+  price:4500000,tag:"لوکس",
+  description:"رایحه‌ای اصیل با شخصیتی متفاوت.",
+  image:"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=800"
+ }
+];
+
+let cart=[];
+let activeFilter="all";
+
+try{
+ const saved=JSON.parse(localStorage.getItem("noirCart")||"[]");
+ if(Array.isArray(saved)){
+  cart=saved.filter(item=>
+   products.some(p=>p.id===item.id)&&
+   Number.isInteger(item.qty)&&item.qty>0
+  );
+ }
+}catch(e){cart=[];}
+
+const money=n=>new Intl.NumberFormat("fa-IR").format(n)+" تومان";
+
+function renderProducts(list=products){
+ const grid=document.getElementById("productGrid");
+ if(!list.length){
+  grid.innerHTML='<div class="no-results">محصولی پیدا نشد.</div>';
+  return;
+ }
+ grid.innerHTML=list.map(p=>`
+  <article class="product reveal visible">
+   <div class="product-image">
+    <img src="${p.image}" alt="${p.name}" loading="lazy">
+    <span class="product-tag">${p.tag}</span>
+   </div>
+   <div class="product-info">
+    <small>${p.type}</small>
+    <h3>${p.name}</h3>
+    <p>${p.description}</p>
+    <div class="product-bottom">
+     <span class="price">${money(p.price)}</span>
+     <button class="add" onclick="addCart(${p.id})">افزودن +</button>
+    </div>
+   </div>
+  </article>
+ `).join("");
 }
 
-document.querySelectorAll('nav a').forEach(link=>{
- link.addEventListener('click',()=>{
-  document.getElementById('nav').classList.remove('active');
+function setFilter(category,button){
+ activeFilter=category;
+ document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ filterProducts();
+}
+
+function filterProducts(){
+ const query=document.getElementById("search").value.trim().toLowerCase();
+ const filtered=products.filter(p=>{
+  const matchesCategory=activeFilter==="all"||p.category===activeFilter;
+  const matchesSearch=p.name.toLowerCase().includes(query)||
+   p.type.toLowerCase().includes(query);
+  return matchesCategory&&matchesSearch;
  });
-});
+ renderProducts(filtered);
+}
+
+function saveCart(){
+ localStorage.setItem("noirCart",JSON.stringify(cart));
+ document.getElementById("count").textContent=
+  new Intl.NumberFormat("fa-IR").format(
+   cart.reduce((sum,item)=>sum+item.qty,0)
+  );
+}
 
 function notify(message){
- const toast=document.getElementById('toast');
+ const toast=document.getElementById("toast");
  toast.textContent=message;
- toast.classList.add('show');
- setTimeout(()=>toast.classList.remove('show'),2500);
+ toast.classList.add("show");
+ setTimeout(()=>toast.classList.remove("show"),2300);
 }
 
-function addCart(name){
- cart.push(name);
- document.getElementById('count').textContent=cart.length;
- notify(name+' به سبد خرید اضافه شد');
+function addCart(id){
+ const product=products.find(p=>p.id===id);
+ if(!product)return;
+ const item=cart.find(p=>p.id===id);
+ if(item)item.qty++;
+ else cart.push({id:product.id,name:product.name,price:product.price,qty:1});
+ saveCart();
+ renderCart();
+ notify(product.name+" به سبد خرید اضافه شد");
+}
+
+function changeQty(id,amount){
+ const item=cart.find(p=>p.id===id);
+ if(!item)return;
+ item.qty+=amount;
+ if(item.qty<=0)cart=cart.filter(p=>p.id!==id);
+ saveCart();
+ renderCart();
+}
+
+function removeItem(id){
+ cart=cart.filter(p=>p.id!==id);
+ saveCart();
+ renderCart();
+ notify("محصول حذف شد");
+}
+
+function renderCart(){
+ const container=document.getElementById("cartItems");
+ let total=0;
+ if(!cart.length){
+  container.innerHTML='<div class="empty-cart">سبد خرید شما خالی است ✧</div>';
+  document.getElementById("cartTotal").textContent=money(0);
+  return;
+ }
+
+ container.innerHTML=cart.map(item=>{
+  const product=products.find(p=>p.id===item.id);
+  if(!product)return "";
+  total+=product.price*item.qty;
+  return `
+   <div class="cart-item">
+    <div>
+     <h3>${product.name}</h3>
+     <small>${money(product.price)}</small><br>
+     <button class="remove-item" onclick="removeItem(${product.id})">حذف محصول</button>
+    </div>
+    <div class="quantity">
+     <button onclick="changeQty(${product.id},1)">+</button>
+     <span>${new Intl.NumberFormat("fa-IR").format(item.qty)}</span>
+     <button onclick="changeQty(${product.id},-1)">−</button>
+    </div>
+   </div>`;
+ }).join("");
+
+ document.getElementById("cartTotal").textContent=money(total);
 }
 
 function showCart(){
- if(!cart.length){
-  notify('سبد خرید شما خالی است');
-  return;
- }
- alert('محصولات انتخاب شده:\n'+cart.join('\n'));
+ renderCart();
+ document.getElementById("cartModal").classList.add("active");
 }
+
+function closeCart(){
+ document.getElementById("cartModal").classList.remove("active");
+}
+
+function toggleMenu(){
+ document.getElementById("nav").classList.toggle("active");
+}
+
+document.querySelectorAll("nav a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("nav").classList.remove("active");
+ });
+});
 
 function subscribe(event){
  event.preventDefault();
- notify('این قابلیت در نسخه نمایشی است');
+ notify("این قابلیت در نسخه نمایشی فعال نیست.");
+ event.target.reset();
 }
 
 const observer=new IntersectionObserver(entries=>{
  entries.forEach(entry=>{
   if(entry.isIntersecting){
-   entry.target.classList.add('visible');
+   entry.target.classList.add("visible");
    observer.unobserve(entry.target);
   }
  });
 },{threshold:.12});
 
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-</script>
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape")closeCart();
+});
+
+renderProducts();
+saveCart();
+renderCart();
+</script>
 </body>
 </html>
